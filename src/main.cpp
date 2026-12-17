@@ -5,17 +5,32 @@
 using namespace core;
 int main(int argc, char** argv)
 {
+    if (argc < 3) {
+        std::cout << "usage: " << argv[0] << " <models_dir> <image_path> [output_path]" << std::endl;
+        return 1;
+    }
     const char* root_path = argv[1];
+    const std::string output_path = argc > 3 ? argv[3] : "../images/output.jpg";
     std::vector<FaceInfo> faces;
     std::vector<PoseValue> posevalues;
     std::vector<ScaleInfo> scalesinfo;
     cv::Mat image = cv::imread(argv[2]);
+    if (image.empty()) {
+        std::cout << "cannot read image: " << argv[2] << std::endl;
+        return 1;
+    }
     //
-    inference::HeadPoseEngine* engine = new inference::HeadPoseEngine();
-    engine->LoadModel(root_path);
-    engine->DetectFace(image, &faces);
+    inference::HeadPoseEngine engine;
+    if (engine.LoadModel(root_path) != 0) {
+        return 1;
+    }
+    engine.DetectFace(image, &faces);
+    if (faces.empty()) {
+        std::cout << "no face found." << std::endl;
+        return 0;
+    }
     double start_estimate = static_cast<double>(cv::getTickCount());
-    engine->Predict(image, faces, &posevalues, &scalesinfo);
+    engine.Predict(image, faces, &posevalues, &scalesinfo);
     double end_estimate = static_cast<double>(cv::getTickCount());
     double time = (end_estimate-start_estimate)/cv::getTickFrequency() * 1000;
     std::cout << "Time Head Pose Estimate: " << time << std::endl;
@@ -38,6 +53,6 @@ int main(int argc, char** argv)
     cv::Mat output;
     draw(image, faces, output);
 
-    cv::imwrite("../images/output.jpg", output);
+    cv::imwrite(output_path, output);
     return 0;
 }
