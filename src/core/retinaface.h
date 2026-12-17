@@ -15,7 +15,7 @@ namespace core {
 
 	private:
 		ncnn::Net* retina_net_;
-		bool initialized_;
+		bool initialized_ = false;
 		std::vector<ANCHORS> anchors_generated_;
 		const int RPNs_[3] = { 32, 16, 8 };
 		const cv::Size inputSize_ = { 300, 300 };

@@ -19,7 +19,7 @@ namespace core {
 
 	private:
 		ncnn::Net* hopenet;
-        bool initialized_;
+        bool initialized_ = false;
         const cv::Size inputSize_ = { 224, 224 };
 		const float mean[3] = {0.485f*255.f, 0.456f*255.f, 0.406f*255.f}; // image = (image - mean) / std
     	const float norm[3] = {1/0.229f/255.f, 1/0.224f/255.f, 1/0.225f/255.f}; // convert back before transform: ((image * std) + mean)

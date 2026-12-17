@@ -11,6 +11,8 @@ namespace core {
 	HeadPose::~HeadPose() {
 		if (hopenet) {
 			hopenet->clear();
+			delete hopenet;
+			hopenet = nullptr;
 		}
 	}
     // load ncnn model into net
@@ -112,12 +114,14 @@ namespace core {
         cv::Mat img_cpy = image.clone();
 
 		if (!initialized_) {
-			assert ("deep head pose model uninitialized.");
+			std::cout << "deep head pose model uninitialized." << std::endl;
+			return 10000;
 		}
 		if (image.empty()) {
-			assert("input image empty.");
+			std::cout << "input image empty." << std::endl;
+			return 10001;
 		}
-        
+
         // execute
         for(int i=0; i<faces.size(); i++){
             //

@@ -9,6 +9,8 @@ namespace core {
 	RetinaFace::~RetinaFace() {
 		if (retina_net_) {
 			retina_net_->clear();
+			delete retina_net_;
+			retina_net_ = nullptr;
 		}
 	}
 
