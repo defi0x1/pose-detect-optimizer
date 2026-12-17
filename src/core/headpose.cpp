@@ -132,7 +132,6 @@ namespace core {
             
             cv::Mat input_img;
             HeadPose::PreProcess(img_cpy, faceinfo, input_img, scale_info);
-            cv::imwrite("../images/input_head_image.jpg", input_img);
             // prepare ncnn extractor
             ncnn::Extractor ex = hopenet->create_extractor();
             //

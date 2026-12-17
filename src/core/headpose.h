@@ -34,4 +34,4 @@ namespace core {
 	*/
 }
 
-#endif // !_HEAHPOSE_H_
+#endif // !_HEADPOSE_H_
